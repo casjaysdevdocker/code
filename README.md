@@ -19,8 +19,8 @@ dockermgr update code
 ## Install and run container
   
 ```shell
-dockerHome="/var/lib/srv/$USER/docker/casjaysdevdocker/code/code/latest/rootfs"
-mkdir -p "/var/lib/srv/$USER/docker/code/rootfs"
+dockerHome="/srv/$USER/docker/casjaysdevdocker/code/code/latest/rootfs"
+mkdir -p "/srv/$USER/docker/code/rootfs"
 git clone "https://github.com/dockermgr/code" "$HOME/.local/share/CasjaysDev/dockermgr/code"
 cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/code/rootfs/." "$dockerHome/"
 docker run -d \
@@ -47,8 +47,8 @@ services:
       - TZ=America/New_York
       - HOSTNAME=code
     volumes:
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/code/code/latest/rootfs/data:/data:z"
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/code/code/latest/rootfs/config:/config:z"
+      - "/srv/$USER/docker/casjaysdevdocker/code/code/latest/rootfs/data:/data:z"
+      - "/srv/$USER/docker/casjaysdevdocker/code/code/latest/rootfs/config:/config:z"
     ports:
       - 80:80
     restart: always
